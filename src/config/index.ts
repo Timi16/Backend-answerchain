@@ -16,7 +16,7 @@ export const VAULT_ATA = new PublicKey(required("VAULT_ATA", process.env.VAULT_A
 export const MINT_AUTH_KEYPAIR_PATH = process.env.MINT_AUTH_KEYPAIR_PATH || "C:\\Users\\A\\Documents\\answer-chain\\Backend\\backend\\mint-authority-keypair.json";
 export const VAULT_OWNER_KEYPAIR_PATH = process.env.VAULT_OWNER_KEYPAIR_PATH || "C:\\Users\\A\\Documents\\answer-chain\\Backend\\backend\\platform-vault-keypair.json";
 export const MONGO_URL = required("MONGO_URL", process.env.MONGO_URL);
-export const MONGO_DB = process.env.MONGO_DB || "answerchain";
+// export const MONGO_DB = process.env.MONGO_DB || "answerchain";
 export const PORT = parseInt(process.env.PORT || "4000", 10);
 
 // Anchor (optional)
