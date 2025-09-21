@@ -1,4 +1,3 @@
-// src/boot/keypairs.ts
 import { Keypair } from "@solana/web3.js";
 import path from "path";
 import { loadKeypairFromFile, MINT_AUTH_KEYPAIR_PATH, VAULT_OWNER_KEYPAIR_PATH } from "../config/index.js";
