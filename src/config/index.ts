@@ -1,9 +1,8 @@
-import { config as dotenvConfig } from "dotenv";
+import "dotenv/config";
 import { PublicKey } from "@solana/web3.js";
 import fs from "fs";
 import path from "path";
 
-dotenvConfig();
 
 function required(name: string, value?: string) {
   if (!value) throw new Error(`Missing required env var ${name}`);
@@ -14,8 +13,8 @@ export const RPC_URL = required("RPC_URL", process.env.RPC_URL);
 export const CLUSTER = process.env.CLUSTER || "devnet";
 export const TOKEN_MINT_PUBKEY = new PublicKey(required("TOKEN_MINT_PUBKEY", process.env.TOKEN_MINT_PUBKEY));
 export const VAULT_ATA = new PublicKey(required("VAULT_ATA", process.env.VAULT_ATA));
-export const MINT_AUTH_KEYPAIR_PATH = process.env.MINT_AUTH_KEYPAIR_PATH || "./mint-authority.json";
-export const VAULT_OWNER_KEYPAIR_PATH = process.env.VAULT_OWNER_KEYPAIR_PATH || "./platform-vault-keypair.json";
+export const MINT_AUTH_KEYPAIR_PATH = process.env.MINT_AUTH_KEYPAIR_PATH || "C:\\Users\\A\\Documents\\answer-chain\\Backend\\backend\\mint-authority-keypair.json";
+export const VAULT_OWNER_KEYPAIR_PATH = process.env.VAULT_OWNER_KEYPAIR_PATH || "C:\\Users\\A\\Documents\\answer-chain\\Backend\\backend\\platform-vault-keypair.json";
 export const MONGO_URL = required("MONGO_URL", process.env.MONGO_URL);
 export const MONGO_DB = process.env.MONGO_DB || "answerchain";
 export const PORT = parseInt(process.env.PORT || "4000", 10);
