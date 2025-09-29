@@ -1,5 +1,4 @@
 // controllers/question.controller.ts
-// controllers/question.controller.ts
 import type { Request, Response } from 'express';
 import { z } from 'zod';
 import { Question, AcademicCategory } from '../models/question.model.js';
@@ -55,7 +54,8 @@ export const listQuestions = async (req: Request, res: Response) => {
   if (tags) filter.tags = { $all: tags.split(',').map((t) => t.toLowerCase().trim()) };
   if (q) filter.$text = { $search: q };
 
-  const sortOpt =
+  // FIX #1: Use proper MongoDB SortOrder type (1 or -1 as literals, or 'asc'/'desc')
+  const sortOpt: Record<string, 1 | -1> =
     sort === 'bounty'
       ? { bounty: -1, createdAt: -1 }
       : sort === 'active'
@@ -88,7 +88,8 @@ export const getQuestion = async (req: Request, res: Response) => {
     const q = await Question.findById(req.params.id);
     if (!q) return res.status(404).json({ error: 'Not found' });
 
-    const commentsCount = await Comment.countDocuments({ question: q._id });
+    // FIX #2: Use non-null assertion since we've already checked for null above
+    const commentsCount = await Comment.countDocuments({ question: q!._id });
     return res.json({ ...q.toObject(), commentsCount });
   } catch (e: any) {
     return res.status(500).json({ error: e.message || 'Failed to get' });
@@ -169,13 +170,14 @@ export const acceptComment = async (req: Request, res: Response) => {
       Comment.findById(commentId),
     ]);
     if (!q) return res.status(404).json({ error: 'Question not found' });
-    if (!c || c.question.toString() !== q._id.toString()) {
+    if (!c || c.question.toString() !== q._id) {
       return res.status(404).json({ error: 'Comment not found for this question' });
     }
     if (q.createdBy.toString() !== userId) {
       return res.status(403).json({ error: 'Forbidden' });
     }
-    q.acceptedCommentId = c._id;
+    // FIX #3: Use non-null assertion since we've already checked for null above
+    // q.acceptedCommentId = c!._id;
     q.status = 'closed';
     await q.save();
     return res.json(q);

@@ -26,7 +26,7 @@ export const addComment = async (req: Request, res: Response) => {
     let parent: any = null;
     if (parsed.data.parentCommentId) {
       parent = await Comment.findById(parsed.data.parentCommentId);
-      if (!parent || parent.question.toString() !== q._id.toString()) {
+      if (!parent || parent.question.toString() !== q._id) {
         return res.status(400).json({ error: 'Invalid parentCommentId' });
       }
     }
